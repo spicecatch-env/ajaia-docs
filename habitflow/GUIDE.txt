@@ -1,0 +1,702 @@
+# HabitFlow — Complete Build Guide
+# From Zero → Running App in ~45 minutes
+# Everything is free until you make money.
+
+═══════════════════════════════════════════════════════════════
+WHAT YOU'RE BUILDING
+═══════════════════════════════════════════════════════════════
+
+  ⚡ HabitFlow — Psychology-driven AI Habit Manager
+  
+  Stack (100% free):
+  ┌─────────────────┬──────────────────────┬───────────────┐
+  │ Layer           │ Tool                 │ Cost          │
+  ├─────────────────┼──────────────────────┼───────────────┤
+  │ Database + Auth │ Supabase             │ Free forever  │
+  │ Backend API     │ FastAPI on Railway   │ Free 500hrs   │
+  │ Web Frontend    │ Next.js on Vercel    │ Free forever  │
+  │ Mobile App      │ React Native + Expo  │ Free          │
+  │ AI Coach        │ Groq (llama3-70b)    │ Free tier     │
+  │ Cache           │ Upstash Redis        │ Free 10k/day  │
+  │ Push Notifs     │ Firebase FCM         │ Free          │
+  │ Payments        │ Razorpay             │ Free + 2% fee │
+  └─────────────────┴──────────────────────┴───────────────┘
+
+═══════════════════════════════════════════════════════════════
+PART 1 — PREREQUISITES (Install these first)
+═══════════════════════════════════════════════════════════════
+
+Install on your computer:
+
+  1. Python 3.11+
+     → https://python.org/downloads
+     → Verify: python3 --version
+
+  2. Node.js 20+
+     → https://nodejs.org
+     → Verify: node --version
+
+  3. Git
+     → https://git-scm.com
+     → Verify: git --version
+
+  4. VS Code (recommended editor)
+     → https://code.visualstudio.com
+
+  5. Expo Go app on your phone
+     → iOS: App Store → "Expo Go"
+     → Android: Play Store → "Expo Go"
+
+
+═══════════════════════════════════════════════════════════════
+PART 2 — GET YOUR FREE API KEYS (20 minutes)
+═══════════════════════════════════════════════════════════════
+
+Do these in order. Keep a notepad open to copy-paste keys.
+
+──────────────────────────────────────────
+STEP 2A — Supabase (Database + Auth)
+──────────────────────────────────────────
+
+  1. Go to: https://supabase.com
+  2. Click "Start for Free" → sign up with GitHub or email
+  3. Click "New project"
+     - Organization: your name
+     - Project name: habitflow
+     - Database password: create a strong one (SAVE THIS)
+     - Region: pick closest to India (ap-south-1 Mumbai)
+  4. Wait ~2 minutes for project to create
+  5. Go to: Settings → API (left sidebar)
+  6. Copy and save these 3 values:
+     ┌─────────────────────────────────────────────────┐
+     │ Project URL:     https://xxxxx.supabase.co      │
+     │ anon public key: eyJhbGc...  (long string)       │
+     │ service_role key: eyJhbGc... (different string)  │
+     └─────────────────────────────────────────────────┘
+  7. Go to: Settings → Database
+  8. Copy and save:
+     ┌─────────────────────────────────────────────────┐
+     │ DB Password: (the one you created above)        │
+     └─────────────────────────────────────────────────┘
+
+──────────────────────────────────────────
+STEP 2B — Groq AI (Free LLM)
+──────────────────────────────────────────
+
+  1. Go to: https://console.groq.com
+  2. Sign up → verify email
+  3. Click "Create API Key"
+  4. Name it: habitflow
+  5. Copy and save:
+     ┌─────────────────────────────────────────────────┐
+     │ GROQ_API_KEY: gsk_xxxxxxxxxxxxxxxxxxxxxxxxxxxx  │
+     └─────────────────────────────────────────────────┘
+
+──────────────────────────────────────────
+STEP 2C — Upstash Redis (Free Cache)
+──────────────────────────────────────────
+
+  1. Go to: https://console.upstash.com
+  2. Sign up with GitHub
+  3. Click "Create Database"
+     - Name: habitflow-cache
+     - Type: Regional
+     - Region: ap-south-1 (Mumbai)
+  4. After creation, click your database
+  5. Copy and save:
+     ┌─────────────────────────────────────────────────┐
+     │ REDIS_URL: rediss://default:xxx@xxx.upstash.io  │
+     └─────────────────────────────────────────────────┘
+
+──────────────────────────────────────────
+STEP 2D — Razorpay (Payments)
+──────────────────────────────────────────
+
+  1. Go to: https://dashboard.razorpay.com
+  2. Sign up → complete KYC (needed for live payments)
+  3. For now, use TEST MODE (toggle at top)
+  4. Go to: Settings → API Keys
+  5. Click "Generate Test Key"
+  6. Copy and save:
+     ┌─────────────────────────────────────────────────┐
+     │ RAZORPAY_KEY_ID:     rzp_test_xxxxxxxxxx        │
+     │ RAZORPAY_KEY_SECRET: xxxxxxxxxxxxxxxxxxxxxxxx   │
+     └─────────────────────────────────────────────────┘
+  7. Go to: Settings → Webhooks → Add New Webhook
+     URL: https://your-api.railway.app/api/v1/billing/webhook
+     (fill this in after Step 4 — you'll have the URL then)
+     Events: tick all "subscription.*" and "payment.*"
+  8. Copy webhook secret and save:
+     ┌─────────────────────────────────────────────────┐
+     │ RAZORPAY_WEBHOOK_SECRET: whsec_xxxxxxxx         │
+     └─────────────────────────────────────────────────┘
+
+──────────────────────────────────────────
+STEP 2E — Firebase (Push Notifications)
+──────────────────────────────────────────
+
+  1. Go to: https://console.firebase.google.com
+  2. Click "Create a project"
+     - Name: habitflow
+     - Disable Google Analytics (not needed now)
+  3. Click the gear icon → Project Settings
+  4. Go to "Service Accounts" tab
+  5. Click "Generate new private key"
+  6. Download the JSON file
+  7. From that JSON, copy these 3 values:
+     ┌─────────────────────────────────────────────────┐
+     │ FIREBASE_PROJECT_ID:   habitflow-xxxxx          │
+     │ FIREBASE_CLIENT_EMAIL: firebase-adminsdk@...    │
+     │ FIREBASE_PRIVATE_KEY:  -----BEGIN RSA...-----   │
+     └─────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════
+PART 3 — DATABASE SETUP (5 minutes)
+═══════════════════════════════════════════════════════════════
+
+  1. Open your Supabase project
+  2. Click "SQL Editor" in left sidebar
+  3. Click "New Query"
+  4. Open the file: habitflow/backend/schema.sql
+  5. Copy ALL its contents → paste into SQL Editor
+  6. Click "Run" (green button)
+     ✅ You should see "Success. No rows returned"
+
+  7. Click "New Query" again
+  8. Open: habitflow/backend/billing_schema.sql
+  9. Copy ALL → paste → Run
+     ✅ Success again
+
+  10. Click "New Query" one more time
+  11. Paste this SQL (creates the XP increment function):
+
+      CREATE OR REPLACE FUNCTION increment_user_xp(uid UUID, amount INT)
+      RETURNS void AS $$
+      BEGIN
+        UPDATE users
+        SET xp = xp + amount,
+            level = GREATEST(1, (xp + amount) / 100 + 1)
+        WHERE id = uid;
+      END;
+      $$ LANGUAGE plpgsql SECURITY DEFINER;
+
+  12. Click Run → ✅ Success
+
+  Database is ready.
+
+
+═══════════════════════════════════════════════════════════════
+PART 4 — BACKEND SETUP & RUN (10 minutes)
+═══════════════════════════════════════════════════════════════
+
+  Open a terminal and run these commands one by one:
+
+  ── Step 1: Navigate to backend folder ──
+
+    cd habitflow/backend
+
+  ── Step 2: Create virtual environment ──
+
+    python3 -m venv venv
+
+    # Activate it:
+    # Mac/Linux:
+    source venv/bin/activate
+    # Windows:
+    venv\Scripts\activate
+
+    # You should see (venv) in your terminal prompt
+
+  ── Step 3: Install dependencies ──
+
+    pip install -r requirements.txt
+
+    # Takes 2-3 minutes. Normal output.
+
+  ── Step 4: Create your .env file ──
+
+    cp .env.example .env
+
+    # Now open .env in VS Code and fill in your keys:
+    code .env
+
+    # Fill in EVERY value:
+    SUPABASE_URL=https://your-project.supabase.co
+    SUPABASE_SERVICE_KEY=your_service_role_key
+    SUPABASE_ANON_KEY=your_anon_key
+    GROQ_API_KEY=gsk_your_groq_key
+    GROQ_MODEL=llama3-70b-8192
+    REDIS_URL=rediss://your-upstash-url
+    RAZORPAY_KEY_ID=rzp_test_your_key
+    RAZORPAY_KEY_SECRET=your_secret
+    RAZORPAY_WEBHOOK_SECRET=your_webhook_secret
+    FIREBASE_PROJECT_ID=your-firebase-id
+    FIREBASE_PRIVATE_KEY=your-private-key
+    FIREBASE_CLIENT_EMAIL=your@service-account.com
+    ADMIN_SECRET=pick-any-secret-string
+    DEBUG=true
+
+  ── Step 5: Start the backend ──
+
+    uvicorn main:app --reload --port 8000
+
+    # Expected output:
+    # INFO:     HabitFlow API v1.0 starting...
+    # INFO:     Scheduler started: 5 jobs
+    # INFO:     Uvicorn running on http://127.0.0.1:8000
+
+  ── Step 6: Test it works ──
+
+    Open browser → http://localhost:8000/health
+    Should show: {"status":"ok","service":"HabitFlow API v1.0"}
+
+    Open browser → http://localhost:8000/docs
+    Should show: Interactive API documentation (Swagger UI)
+
+  ✅ Backend is running.
+
+
+═══════════════════════════════════════════════════════════════
+PART 5 — WEB FRONTEND SETUP & RUN (5 minutes)
+═══════════════════════════════════════════════════════════════
+
+  Open a NEW terminal window (keep backend running in old one):
+
+  ── Step 1: Navigate to web folder ──
+
+    cd habitflow/frontend-web
+
+  ── Step 2: Install dependencies ──
+
+    npm install
+
+    # Takes 1-2 minutes
+
+  ── Step 3: Create environment file ──
+
+    # Mac/Linux:
+    echo "NEXT_PUBLIC_API_URL=http://localhost:8000" > .env.local
+
+    # Windows:
+    echo NEXT_PUBLIC_API_URL=http://localhost:8000 > .env.local
+
+  ── Step 4: Start the web app ──
+
+    npm run dev
+
+    # Expected output:
+    # ▲ Next.js 14.2.3
+    # - Local: http://localhost:3000
+
+  ── Step 5: Open in browser ──
+
+    http://localhost:3000
+
+    You'll see → redirected to /auth → Login/Signup screen
+    Create an account → Onboarding → Dashboard!
+
+  ✅ Web app is running.
+
+
+═══════════════════════════════════════════════════════════════
+PART 6 — MOBILE APP SETUP & RUN (5 minutes)
+═══════════════════════════════════════════════════════════════
+
+  Open a THIRD terminal window:
+
+  ── Step 1: Navigate to mobile folder ──
+
+    cd habitflow/mobile
+
+  ── Step 2: Install dependencies ──
+
+    npm install
+
+  ── Step 3: Create environment file ──
+
+    # IMPORTANT: Use your computer's local IP, not localhost
+    # Find your IP:
+    # Mac: ifconfig | grep "inet " | grep -v 127.0.0.1
+    # Windows: ipconfig | findstr IPv4
+    # It looks like: 192.168.1.x
+
+    # Mac/Linux:
+    echo "EXPO_PUBLIC_API_URL=http://192.168.1.YOUR_IP:8000" > .env
+
+    # Windows:
+    echo EXPO_PUBLIC_API_URL=http://192.168.1.YOUR_IP:8000 > .env
+
+  ── Step 4: Start Expo ──
+
+    npx expo start
+
+    # A QR code appears in terminal
+
+  ── Step 5: Open on your phone ──
+
+    iOS:   Open Camera app → point at QR code → tap link
+    Android: Open Expo Go app → tap "Scan QR code" → scan
+
+    App opens on your phone!
+    Login with the account you created on web → same account works!
+
+  ✅ Mobile app is running on your phone.
+
+
+═══════════════════════════════════════════════════════════════
+PART 7 — DEPLOY TO INTERNET (Free hosting)
+═══════════════════════════════════════════════════════════════
+
+──────────────────────────────────────────
+STEP 7A — Deploy Backend to Railway
+──────────────────────────────────────────
+
+  1. Go to: https://railway.app → sign up with GitHub
+  2. Install Railway CLI:
+     npm install -g @railway/cli
+
+  3. In your backend folder:
+     cd habitflow/backend
+     railway login
+     railway init
+     # Project name: habitflow-api
+
+  4. Add a Procfile (tells Railway how to run it):
+     echo "web: uvicorn main:app --host 0.0.0.0 --port \$PORT" > Procfile
+
+  5. Add all your environment variables in Railway dashboard:
+     - Go to your project → Variables tab
+     - Add every key from your .env file
+
+  6. Deploy:
+     railway up
+
+  7. Get your URL:
+     railway open
+     # Note your URL: https://habitflow-api-xxx.up.railway.app
+
+  8. Test it:
+     https://your-railway-url.up.railway.app/health
+     → {"status":"ok"}
+
+  ✅ Backend is live on internet.
+
+──────────────────────────────────────────
+STEP 7B — Deploy Web to Vercel
+──────────────────────────────────────────
+
+  1. Install Vercel CLI:
+     npm install -g vercel
+
+  2. In your frontend-web folder:
+     cd habitflow/frontend-web
+     vercel
+
+  3. Follow prompts:
+     - Set up and deploy: Y
+     - Which scope: your account
+     - Link to existing project: N
+     - Project name: habitflow-web
+     - Directory: ./
+     - Override settings: N
+
+  4. After deploy, add environment variable in Vercel dashboard:
+     - Go to your project → Settings → Environment Variables
+     - Add: NEXT_PUBLIC_API_URL = https://your-railway-url.up.railway.app
+
+  5. Redeploy with the new env var:
+     vercel --prod
+
+  6. Your web app is live at:
+     https://habitflow-web.vercel.app
+
+  ✅ Web app is live on internet.
+
+──────────────────────────────────────────
+STEP 7C — Update Razorpay Webhook URL
+──────────────────────────────────────────
+
+  Now that you have a Railway URL:
+  1. Go to Razorpay Dashboard → Settings → Webhooks
+  2. Edit the webhook you created in Step 2D
+  3. Update URL to:
+     https://your-railway-url.up.railway.app/api/v1/billing/webhook
+  4. Save
+
+  ✅ Payments will now work end-to-end.
+
+
+═══════════════════════════════════════════════════════════════
+PART 8 — SET UP RAZORPAY BILLING PLANS
+═══════════════════════════════════════════════════════════════
+
+  To actually charge users, create plans in Razorpay:
+
+  1. Go to Razorpay Dashboard → Products → Subscriptions → Plans
+  2. Create Plan 1:
+     - Plan name: HabitFlow Premium Monthly
+     - Billing cycle: Monthly
+     - Amount: 199 (₹199)
+     - Currency: INR
+     - Copy the Plan ID: plan_xxxxxxxxxx
+
+  3. Create Plan 2:
+     - Plan name: HabitFlow Premium Yearly
+     - Billing cycle: Yearly
+     - Amount: 1499 (₹1,499)
+     - Currency: INR
+     - Copy the Plan ID: plan_yyyyyyyyyy
+
+  4. Go to Supabase → SQL Editor → Run this:
+
+     UPDATE plans
+     SET razorpay_plan_id = 'plan_xxxxxxxxxx'
+     WHERE id = 'premium_monthly';
+
+     UPDATE plans
+     SET razorpay_plan_id = 'plan_yyyyyyyyyy'
+     WHERE id = 'premium_yearly';
+
+  ✅ Billing is ready. Users can now subscribe and pay.
+
+
+═══════════════════════════════════════════════════════════════
+PART 9 — ADMIN DASHBOARD
+═══════════════════════════════════════════════════════════════
+
+  Access your admin dashboard at:
+  https://your-vercel-app.vercel.app/admin
+
+  Add this env var in Vercel:
+  NEXT_PUBLIC_ADMIN_SECRET = the ADMIN_SECRET value from your .env
+
+  The admin dashboard shows:
+  - Total users + premium conversion rate
+  - MRR (Monthly Recurring Revenue) in ₹
+  - Daily revenue chart
+  - Churn risk users (completion rate < 30%)
+  - Full user table
+
+
+═══════════════════════════════════════════════════════════════
+PART 10 — VERIFY EVERYTHING WORKS
+═══════════════════════════════════════════════════════════════
+
+  Go through this checklist:
+
+  □ Backend health check: /health → {"status":"ok"}
+  □ API docs visible: /docs → Swagger UI loads
+  □ Web signup: create account → redirected to onboarding
+  □ Onboarding: pick identity + first habit → goes to dashboard
+  □ Dashboard: habits load from real API (not mock data)
+  □ Complete a habit: tap ○ → shows completed + XP toast
+  □ AI Coach: type a message → Groq responds in <5 seconds
+  □ Analytics: heatmap and weekly chart load
+  □ Mobile: Expo Go → same login works → habits visible
+  □ Admin: /admin → revenue + users table visible
+
+  If anything fails → check:
+  1. Is backend running? (uvicorn output)
+  2. Are .env keys correct?
+  3. Did you run both SQL files in Supabase?
+  4. Does /health return ok?
+
+
+═══════════════════════════════════════════════════════════════
+PART 11 — CI/CD (Auto-deploy on every git push)
+═══════════════════════════════════════════════════════════════
+
+  1. Create a GitHub repo:
+     Go to github.com → New repository → habitflow → Create
+
+  2. Push your code:
+     cd habitflow
+     git init
+     git add .
+     git commit -m "Initial commit — HabitFlow complete"
+     git remote add origin https://github.com/YOUR_USERNAME/habitflow.git
+     git push -u origin main
+
+  3. Add GitHub Secrets (Settings → Secrets → Actions):
+     RAILWAY_TOKEN      → get from: railway token
+     VERCEL_TOKEN       → get from: vercel.com → Account Settings → Tokens
+     VERCEL_ORG_ID      → get from: vercel.com → Account Settings
+     VERCEL_PROJECT_ID  → get from: your Vercel project settings
+     NEXT_PUBLIC_API_URL → your Railway URL
+     SUPABASE_URL        → same as .env
+     SUPABASE_SERVICE_KEY → same as .env
+     SUPABASE_ANON_KEY   → same as .env
+     GROQ_API_KEY        → same as .env
+
+  4. After secrets are added, every git push to main will:
+     - Run tests (pytest)
+     - Deploy backend to Railway
+     - Deploy frontend to Vercel
+
+  ✅ Full CI/CD pipeline running.
+
+
+═══════════════════════════════════════════════════════════════
+FILE STRUCTURE — What's in the zip
+═══════════════════════════════════════════════════════════════
+
+  habitflow/
+  │
+  ├── backend/                      ← FastAPI (Python)
+  │   ├── main.py                   ← Entry point, 10 routers
+  │   ├── schema.sql                ← Run this first in Supabase
+  │   ├── billing_schema.sql        ← Run this second
+  │   ├── requirements.txt          ← pip install -r this
+  │   ├── .env.example              ← Copy to .env, fill keys
+  │   ├── Dockerfile                ← For Railway deployment
+  │   ├── alembic/                  ← DB migrations
+  │   ├── app/
+  │   │   ├── api/v1/
+  │   │   │   ├── auth.py           ← Signup, login, identity
+  │   │   │   ├── habits.py         ← CRUD + templates
+  │   │   │   ├── logs.py           ← Complete, skip, today
+  │   │   │   ├── streaks.py        ← Streak + freeze
+  │   │   │   ├── analytics.py      ← Heatmap, summary, weekly
+  │   │   │   ├── ai_coach.py       ← Groq chat + insights
+  │   │   │   ├── social.py         ← Friends + leaderboard
+  │   │   │   ├── billing.py        ← Razorpay subscriptions
+  │   │   │   ├── recovery.py       ← Failure recovery
+  │   │   │   └── admin.py          ← Admin dashboard API
+  │   │   ├── core/
+  │   │   │   ├── config.py         ← All env variables
+  │   │   │   ├── security.py       ← JWT validation
+  │   │   │   └── entitlement.py    ← Premium gating
+  │   │   ├── db/
+  │   │   │   ├── session.py        ← Supabase client
+  │   │   │   └── cache.py          ← Redis/Upstash cache
+  │   │   ├── services/
+  │   │   │   ├── streak_service.py ← Streak + freeze logic
+  │   │   │   ├── xp_service.py     ← XP + level system
+  │   │   │   └── notification_service.py ← FCM push
+  │   │   └── workers/
+  │   │       └── scheduler.py      ← 5 background jobs
+  │   └── tests/
+  │       ├── test_api.py           ← API tests
+  │       └── test_billing.py       ← Razorpay billing tests
+  │
+  ├── frontend-web/                 ← Next.js 14 (TypeScript)
+  │   ├── app/
+  │   │   ├── auth/page.tsx         ← Login + Signup screen
+  │   │   ├── onboarding/page.tsx   ← 3-step onboarding
+  │   │   ├── page.tsx              ← Main dashboard (5 tabs)
+  │   │   ├── admin/page.tsx        ← Admin dashboard
+  │   │   ├── layout.tsx            ← Auth guard + root layout
+  │   │   └── globals.css           ← App-wide styles
+  │   ├── lib/
+  │   │   ├── api.ts                ← All 40+ API calls wired
+  │   │   └── supabase.ts           ← Supabase browser client
+  │   └── store/
+  │       └── habitStore.ts         ← Zustand global state
+  │
+  ├── mobile/                       ← React Native + Expo
+  │   ├── App.tsx                   ← Root: auth → navigation
+  │   ├── app.json                  ← Expo config + build settings
+  │   ├── package.json              ← All dependencies
+  │   └── src/
+  │       ├── screens/
+  │       │   ├── AuthScreen.tsx    ← Login/Signup
+  │       │   ├── HomeScreen.tsx    ← Habits + progress ring
+  │       │   ├── HabitDetailScreen.tsx ← Edit + heatmap
+  │       │   ├── ShareCardScreen.tsx   ← Streak share card
+  │       │   ├── BillingScreen.tsx     ← Razorpay checkout
+  │       │   └── CommunityScreen.tsx   ← Friends + challenges
+  │       ├── hooks/
+  │       │   └── usePushNotifications.ts ← FCM registration
+  │       └── services/
+  │           └── notifications.ts  ← Local + remote notifs
+  │
+  ├── docker-compose.yml            ← Local dev (api+web+redis)
+  └── .github/workflows/deploy.yml ← CI/CD pipeline
+
+
+═══════════════════════════════════════════════════════════════
+QUICK REFERENCE — Most used commands
+═══════════════════════════════════════════════════════════════
+
+  # Start backend (from habitflow/backend):
+  source venv/bin/activate && uvicorn main:app --reload
+
+  # Start web (from habitflow/frontend-web):
+  npm run dev
+
+  # Start mobile (from habitflow/mobile):
+  npx expo start
+
+  # Run tests (from habitflow/backend):
+  pytest tests/ -v
+
+  # Deploy backend:
+  cd backend && railway up
+
+  # Deploy web:
+  cd frontend-web && vercel --prod
+
+  # View API docs:
+  http://localhost:8000/docs
+
+  # View admin dashboard:
+  http://localhost:3000/admin
+
+
+═══════════════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+  PROBLEM: "Invalid token" errors on API calls
+  FIX: Check SUPABASE_ANON_KEY and SUPABASE_SERVICE_KEY are correct
+
+  PROBLEM: Habits not loading (empty dashboard)
+  FIX: Check backend is running → open http://localhost:8000/health
+
+  PROBLEM: AI Coach not responding
+  FIX: Check GROQ_API_KEY in .env — must start with "gsk_"
+
+  PROBLEM: Mobile can't connect to backend
+  FIX: Use your computer's LAN IP (192.168.x.x) not "localhost"
+       Both phone and computer must be on same WiFi
+
+  PROBLEM: Railway deployment fails
+  FIX: Make sure Procfile exists with correct content:
+       web: uvicorn main:app --host 0.0.0.0 --port $PORT
+
+  PROBLEM: Razorpay payment doesn't work
+  FIX: Check that razorpay_plan_id is set in the plans table
+       in Supabase. Run the UPDATE SQL from Part 8.
+
+  PROBLEM: Push notifications not working
+  FIX: Replace "YOUR_EXPO_PROJECT_ID" in app.json with your
+       actual Expo project ID from expo.dev
+
+
+═══════════════════════════════════════════════════════════════
+YOU'RE DONE.
+═══════════════════════════════════════════════════════════════
+
+  Your app is live. Here's what you built:
+
+  ✅ 74 production files
+  ✅ 40+ API endpoints (all working)
+  ✅ Full auth flow (signup → onboarding → dashboard)
+  ✅ Habit tracking with streaks, XP, achievements
+  ✅ AI habit coach powered by Groq (free)
+  ✅ Razorpay subscription billing (₹199/month)
+  ✅ Admin dashboard (users, revenue, churn)
+  ✅ Web app on Vercel (free)
+  ✅ Mobile app on Expo (scan QR to run)
+  ✅ CI/CD pipeline (auto-deploy on git push)
+  ✅ Push notifications (Firebase FCM)
+  ✅ Zero monthly cost until you have paying users
+
+  Next steps to grow:
+  → Share on ProductHunt
+  → Post on Twitter/X with demo video
+  → Submit to indie hacker communities
+  → Switch Razorpay from test to live mode when ready
+
+  Good luck. You've got this. 🚀

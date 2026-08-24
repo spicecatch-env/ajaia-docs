@@ -1,0 +1,69 @@
+{
+  "users": [
+    {
+      "id": "maya",
+      "name": "Maya Chen",
+      "email": "maya@papertrail.test",
+      "initials": "MC",
+      "color": "#7453de"
+    },
+    {
+      "id": "alex",
+      "name": "Alex Morgan",
+      "email": "alex@papertrail.test",
+      "initials": "AM",
+      "color": "#e07a5f"
+    },
+    {
+      "id": "sam",
+      "name": "Sam Rivera",
+      "email": "sam@papertrail.test",
+      "initials": "SR",
+      "color": "#2d9d78"
+    }
+  ],
+  "documents": [
+    {
+      "id": "7b43dff2-e8a2-430a-9de7-00393095cb98",
+      "title": "Untitled document",
+      "content": "<p>Start writing something useful.</p>",
+      "ownerId": "maya",
+      "sharedWith": [],
+      "updatedAt": "2026-08-24T18:35:13.499Z"
+    },
+    {
+      "id": "kickoff",
+      "title": "Q3 Product Kickoff",
+      "content": "<h1>Q3 Product Kickoff</h1><p>Align on the outcomes that matter most this quarter.</p><h2>What we are solving</h2><p>Make shared planning faster, clearer, and easier to follow through.</p><ul><li>Reduce handoffs between product and engineering</li><li>Make decisions visible by default</li><li>Keep the weekly rhythm lightweight</li></ul><p><strong>Next step:</strong> turn this into a one-page execution brief.</p>",
+      "ownerId": "maya",
+      "sharedWith": [
+        {
+          "userId": "alex",
+          "permission": "edit"
+        }
+      ],
+      "updatedAt": "2026-08-24T18:37:38.896Z"
+    },
+    {
+      "id": "research",
+      "title": "Customer research notes",
+      "content": "<h1>Customer research notes</h1><p>A working collection of patterns from discovery calls.</p><ol><li>Teams want fewer places to look for context.</li><li>Ownership needs to be obvious.</li><li>Small moments of polish create trust.</li></ol>",
+      "ownerId": "maya",
+      "sharedWith": [],
+      "updatedAt": "2026-08-23T14:15:00.000Z"
+    },
+    {
+      "id": "launch",
+      "title": "Launch checklist",
+      "content": "<h1>Launch checklist</h1><p>Shared with Maya for final review.</p><ul><li>Confirm positioning</li><li>Publish release notes</li><li>Brief support team</li></ul>",
+      "ownerId": "alex",
+      "sharedWith": [
+        {
+          "userId": "maya",
+          "permission": "edit"
+        }
+      ],
+      "updatedAt": "2026-08-24T18:35:01.932Z"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+# App Store Connect Listing — HabitFlow
+# Paste each section into the correct field in App Store Connect
+
+═══════════════════════════════════
+APP NAME (30 chars max)
+═══════════════════════════════════
+HabitFlow: AI Habit Tracker
+
+
+═══════════════════════════════════
+SUBTITLE (30 chars max)
+═══════════════════════════════════
+Build streaks with AI coaching
+
+
+═══════════════════════════════════
+DESCRIPTION (4000 chars max)
+═══════════════════════════════════
+HabitFlow is the habit tracker that actually works — built on behavioral psychology, powered by AI, and designed to help you win small every day.
+
+WHY HABITFLOW WORKS
+
+Most habit apps fail because they rely on willpower. HabitFlow uses proven psychology:
+
+• Dopamine reward loops — XP and level-ups after every completion
+• Loss aversion — streak counters you actually want to protect
+• Identity reinforcement — "I am an athlete" beats "I should exercise"
+• Failure recovery — AI coaching when you miss, not shame
+• Micro-habit philosophy — start tiny, build consistently, then scale
+
+AI HABIT COACH
+Your personal AI coach analyzes your patterns, suggests better timing, detects burnout risk, and gives personalized motivation. Ask it anything — it knows your habits, your history, and what works for you.
+
+FEATURES
+• One-tap habit completion with celebration animations
+• Streak tracking with freeze tokens for missed days
+• GitHub-style 90-day activity heatmap
+• Weekly progress charts and per-habit analytics
+• Achievement badges and XP level system
+• Smart reminders that learn your best completion time
+• Gentle failure recovery prompts
+• Friends leaderboard and weekly challenges
+• Shareable streak cards
+
+FREE PLAN
+• Up to 3 habits
+• Basic analytics
+• 5 AI messages per day
+
+PREMIUM
+• Unlimited habits
+• Full AI Coach access
+• Deep analytics
+• Habit buddy groups
+• Streak freeze tokens
+• Subscribe at habitflow.app
+
+PRIVACY
+No ads. No data selling. Your habits are yours. Delete everything anytime.
+
+Built for students, professionals, fitness beginners, and anyone serious about building better habits without complexity.
+
+Start your first habit in under 10 seconds.
+
+
+═══════════════════════════════════
+KEYWORDS (100 chars max, comma separated)
+═══════════════════════════════════
+habit,tracker,streak,daily,routine,productivity,AI,coach,goals,self,improvement,consistency
+
+
+═══════════════════════════════════
+CATEGORY
+═══════════════════════════════════
+Primary: Health & Fitness
+Secondary: Productivity
+
+
+═══════════════════════════════════
+AGE RATING QUESTIONNAIRE
+═══════════════════════════════════
+Cartoon or Fantasy Violence: None
+Realistic Violence: None
+Sexual Content or Nudity: None
+Profanity or Crude Humour: None
+Alcohol, Tobacco, or Drug Use: None
+Medical/Treatment Information: None (habit tracking only)
+Contests: No gambling
+Social Networking: Yes (friends list, leaderboard — age 4+)
+
+→ Expected rating: 4+
+
+
+═══════════════════════════════════
+APP PRIVACY (App Store Connect → Privacy)
+═══════════════════════════════════
+
+DATA USED TO TRACK YOU: None
+
+DATA LINKED TO YOU:
+- Contact Info: Email address (account management)
+- Identifiers: User ID (app functionality)
+- Usage Data: App activity / habits (app functionality, analytics)
+
+DATA NOT LINKED TO YOU:
+- Diagnostics: Crash data (app improvement)
+
+No data is used to track users across other companies' apps or websites.
+
+
+═══════════════════════════════════
+SCREENSHOTS NEEDED
+═══════════════════════════════════
+REQUIRED sizes (take on real device or simulator):
+
+iPhone 6.7" (required): 1290 x 2796px
+  → Use iPhone 14 Pro Max / 15 Pro Max
+
+iPhone 5.5" (required): 1242 x 2208px
+  → Use iPhone 8 Plus
+
+iPad 12.9" (optional but recommended): 2048 x 2732px
+
+Take 6 screenshots per size:
+1. Onboarding — identity selection screen
+2. Home dashboard — habits + progress ring
+3. Completing a habit — show checkmark animation
+4. Analytics — heatmap + weekly bars
+5. AI Coach — show a real conversation
+6. Profile — achievements + level
+
+TIP: In iOS Simulator, take screenshots with Cmd+S
+
+
+═══════════════════════════════════
+SUPPORT URL
+═══════════════════════════════════
+https://habitflow.app/support
+
+
+═══════════════════════════════════
+MARKETING URL (optional)
+═══════════════════════════════════
+https://habitflow.app
+
+
+═══════════════════════════════════
+PRIVACY POLICY URL (REQUIRED)
+═══════════════════════════════════
+https://habitflow.app/privacy
+(or your Notion page URL)
+
+
+═══════════════════════════════════
+VERSION INFORMATION
+═══════════════════════════════════
+Version: 1.0.0
+What's new in this version:
+"Initial release of HabitFlow — AI-powered habit tracking with streaks, analytics, and personalized coaching."
+
+
+═══════════════════════════════════
+REVIEW NOTES (for Apple reviewer)
+═══════════════════════════════════
+This app allows users to create and track daily habits with streaks, XP, and AI coaching.
+
+ACCOUNT FOR REVIEW:
+Email: reviewer@habitflow.app
+Password: ReviewPass123!
+(Create this test account in your Supabase before submitting)
+
+NOTES:
+- Subscription purchase is handled via our website (habitflow.app/billing) per guideline 3.1.3. The billing screen shows a link to the web page.
+- Push notification permission is requested only after the user sets their first habit reminder.
+- The AI Coach requires an internet connection to function.
+- No location data is collected.

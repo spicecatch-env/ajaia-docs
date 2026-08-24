@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Tenant {
+  id            String   @id @default(cuid())
+  name          String
+  domain        String   @unique
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  users         User[]
+  roles         Role[]
+  modules       Module[]
+  subscriptions Subscription[]
+}
+
+model User {
+  id        String   @id @default(cuid())
+  tenantId  String
+  roleId    String?
+  email     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+  role      Role?    @relation(fields: [roleId], references: [id])
+}
+
+model Role {
+  id          String       @id @default(cuid())
+  tenantId    String
+  name        String
+  description String?
+  tenant      Tenant       @relation(fields: [tenantId], references: [id])
+  users       User[]
+  permissions Permission[]
+}
+
+model Permission {
+  id       String @id @default(cuid())
+  roleId   String
+  action   String
+  resource String
+  role     Role   @relation(fields: [roleId], references: [id])
+}
+
+model Module {
+  id          String   @id @default(cuid())
+  tenantId    String
+  name        String
+  slug        String
+  description String?
+  status      String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id])
+}
+
+model Subscription {
+  id        String   @id @default(cuid())
+  tenantId  String
+  plan      String
+  status    String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+  createdAt DateTime @default(now())
+}

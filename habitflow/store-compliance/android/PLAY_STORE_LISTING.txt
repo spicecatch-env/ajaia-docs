@@ -1,0 +1,171 @@
+# Google Play Store Listing — HabitFlow
+# Paste each section into the correct field in Play Console
+
+═══════════════════════════════════
+APP TITLE (30 chars max)
+═══════════════════════════════════
+HabitFlow — AI Habit Tracker
+
+
+═══════════════════════════════════
+SHORT DESCRIPTION (80 chars max)
+═══════════════════════════════════
+Build lasting habits with AI coaching, streaks & psychology. Free.
+
+
+═══════════════════════════════════
+FULL DESCRIPTION (4000 chars max)
+═══════════════════════════════════
+HabitFlow is the habit tracker that actually works — built on behavioral psychology, powered by AI, and designed to help you win small every day.
+
+WHY HABITFLOW IS DIFFERENT
+
+Most habit apps fail because they rely on willpower. HabitFlow uses proven psychology:
+• Dopamine reward loops — XP points and level-ups after every completion
+• Loss aversion — streak counters that make you want to protect your progress
+• Identity reinforcement — "I am an athlete" beats "I should exercise"
+• Failure recovery — gentle AI coaching when you miss, not shame
+• Micro-habit philosophy — start tiny, build consistently, scale up
+
+AI HABIT COACH (Free)
+Ask your personal AI coach anything. It analyzes your habit patterns, suggests better timing, detects burnout risk, and gives personalized motivation — all powered by advanced AI.
+
+FEATURES
+✓ One-tap habit completion
+✓ Streak tracking with freeze tokens
+✓ GitHub-style activity heatmap
+✓ Weekly progress charts
+✓ Achievement badges
+✓ XP and level system
+✓ Smart reminders (learns your best time)
+✓ Failure recovery prompts
+✓ Friends leaderboard
+✓ Weekly community challenges
+✓ Share your streak card
+
+FREE PLAN
+• 3 habits
+• Basic analytics
+• 5 AI messages per day
+
+PREMIUM (₹199/month)
+• Unlimited habits
+• Full AI Coach
+• Deep analytics
+• Habit buddy groups
+• 3 streak freeze tokens
+
+PRIVACY
+• No ads — ever
+• Your data is yours
+• Delete account anytime
+• End-to-end encrypted
+
+Built for students, professionals, fitness beginners, and anyone who wants to build better habits without complexity.
+
+Download free and start your first habit in under 10 seconds.
+
+
+═══════════════════════════════════
+CATEGORY
+═══════════════════════════════════
+Health & Fitness
+(Secondary: Productivity)
+
+
+═══════════════════════════════════
+TAGS / KEYWORDS
+═══════════════════════════════════
+habit tracker, daily habits, streak tracker, productivity, self improvement,
+AI coach, goal tracker, routine builder, habit building, consistency
+
+
+═══════════════════════════════════
+CONTENT RATING QUESTIONNAIRE ANSWERS
+═══════════════════════════════════
+Violence: No
+Sexual content: No
+Profanity: No
+Controlled substances: No
+User-generated content visible to others: No (leaderboard shows names/XP only)
+Location sharing: No
+Personal information from minors: No
+Ads: No
+
+→ Expected rating: Everyone (E)
+
+
+═══════════════════════════════════
+DATA SAFETY FORM ANSWERS
+═══════════════════════════════════
+
+Does your app collect or share any of the required data types? YES
+
+DATA COLLECTED:
+1. Name
+   - Purpose: App functionality (display in app)
+   - Required: Yes
+   - Encrypted in transit: Yes
+   - User can request deletion: Yes
+
+2. Email address
+   - Purpose: App functionality (account), Account management
+   - Required: Yes
+   - Encrypted in transit: Yes
+   - User can request deletion: Yes
+
+3. App activity (habit data, completion logs)
+   - Purpose: App functionality, Analytics
+   - Required: Yes
+   - Encrypted in transit: Yes
+   - User can request deletion: Yes
+
+4. App info and performance (crash logs)
+   - Purpose: App functionality (bug fixing)
+   - Required: No (optional)
+   - Encrypted in transit: Yes
+   - User can request deletion: No (anonymised)
+
+DATA SHARED WITH THIRD PARTIES:
+- Groq AI: habit patterns for AI coaching (disclosed in privacy policy)
+- Razorpay: payment info for subscriptions (not stored by us)
+
+Security practices:
+✓ Data is encrypted in transit
+✓ You can request data deletion
+✓ You can review the privacy policy before download
+
+
+═══════════════════════════════════
+CONTACT DETAILS
+═══════════════════════════════════
+Email: support@habitflow.app
+Website: https://habitflow.app
+Privacy policy URL: https://habitflow.app/privacy
+  (or your Notion URL)
+
+
+═══════════════════════════════════
+SCREENSHOTS NEEDED (take on phone)
+═══════════════════════════════════
+Minimum 5 screenshots required. Recommended 8.
+
+1. Onboarding screen (identity selection)
+2. Home dashboard (with habits + progress ring)
+3. Completing a habit (show animation / checkmark)
+4. Analytics screen (heatmap + weekly chart)
+5. AI Coach chat (show a conversation)
+6. Community / leaderboard screen
+7. Profile / achievements screen
+8. Add habit modal
+
+Screenshot dimensions: 1080 x 1920px (portrait)
+Feature graphic: 1024 x 500px
+
+
+═══════════════════════════════════
+PRICING
+═══════════════════════════════════
+Free with in-app purchases
+In-app purchase: HabitFlow Premium Monthly — ₹199.00
+In-app purchase: HabitFlow Premium Yearly — ₹1,499.00
