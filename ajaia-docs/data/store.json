@@ -25,11 +25,16 @@
   "documents": [
     {
       "id": "7b43dff2-e8a2-430a-9de7-00393095cb98",
-      "title": "Untitled document",
+      "title": "New testng",
       "content": "<p>Start writing something useful.</p>",
       "ownerId": "maya",
-      "sharedWith": [],
-      "updatedAt": "2026-08-24T18:35:13.499Z"
+      "sharedWith": [
+        {
+          "userId": "sam",
+          "permission": "edit"
+        }
+      ],
+      "updatedAt": "2026-08-24T19:16:12.434Z"
     },
     {
       "id": "kickoff",

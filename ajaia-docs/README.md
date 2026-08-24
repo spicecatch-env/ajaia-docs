@@ -43,7 +43,7 @@ ajaia-docs/
 
 ## Reviewer guide
 
-The app starts as **Maya Chen**. Use the account control at the bottom of the sidebar to rotate through the seeded demo users:
+The app opens on a **demo account picker**. Choose an account, then use **Sign out / change demo user** at the bottom of the sidebar to test another person:
 
 | User | Useful review flow |
 | --- | --- |
@@ -66,3 +66,4 @@ This project is ready for a Node host that supports a long-running process. Buil
 Implemented: rich-text authoring, autosave, document reopening, JSON persistence, access checks, demo-user switching, owner/share distinction, text/Markdown import, basic validation, and a meaningful permission test.
 
 Deliberately not implemented: real-time cursors, authentication, email invitations, `.docx` conversion, attachments, version history, and production file storage. With another 2–4 hours, the next priorities would be authenticated user sessions, a database-backed deployment adapter, and view-only share management/removal.
+# ajaia-docs

@@ -12,10 +12,8 @@ This folder contains exactly the following assignment materials:
 
 ## Live product URL
 
-Not yet deployed. Follow the deployment section in the README, then replace the line below before final submission.
-
-`LIVE_URL_TO_BE_ADDED`
+Live product: [https://ajaia-docs-5qfh.onrender.com](https://ajaia-docs-5qfh.onrender.com)
 
 ## Demo accounts
 
-No password is required. Use the account control in the bottom-left of the running app to rotate between Maya Chen, Alex Morgan, and Sam Rivera.
+No password is required. Choose Maya Chen, Alex Morgan, or Sam Rivera from the demo login screen. Use **Sign out / change demo user** in the bottom-left to test sharing between accounts.
